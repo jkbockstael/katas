@@ -14,9 +14,11 @@ const toString = n => n.toString();
 const print = s => console.log(s);
 
 const factorial = n =>
-    (n <= 2)
-    ? n
-    : n * factorial(n - BigInt(1));
+    (n === BigInt(0) )
+    ? BigInt(1)
+    : (n <= BigInt(2))
+        ? n
+        : n * factorial(n - BigInt(1));
 
 tail(input)
     .map(asBigInt)
