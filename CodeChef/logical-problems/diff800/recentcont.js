@@ -14,23 +14,21 @@ const chunks = count => list => Array.from(
     (_, i) => list.slice(i * count, (i + 1) * count));
 const second = pair => pair[1];
 const parse = func => line => line.split(' ').map(func);
-const project = map => x => map[`${x}`];
-const add = (a, b) => a + b;
-const sum = list => list.reduce(add, 0);
+const map = func => list => list.map(func);
+const count = list => list.length;
 const print = s => console.log(s);
 
-const codeToValue = project({
-    'START38' : 1,
-    'LTIME108' : 0,
-});
+const id = x => x;
 
-const codeCounts = values => ([
-    sum(values),
-    (values.length - sum(values))
-].join(' '));
+const partition = predicate => list =>
+    ([list.filter(predicate), list.filter(x => !predicate(x))]);
+
+const join = string => list => list.join(string)
 
 chunks(2)(tail(input))
     .map(second)
-    .map(parse(codeToValue))
-    .map(codeCounts)
+    .map(parse(id))
+    .map(partition(code => code === 'START38'))
+    .map(map(count))
+    .map(join(' '))
     .map(print);
