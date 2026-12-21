@@ -15,13 +15,13 @@ const spread = func => list => func(...list);
 const zipWith = func => ([listA, listB]) => Array.from(
     { length: Math.min(listA.length, listB.length) },
     (_, i) => func(listA[i], listB[i]));
+const every = p => list => list.every(p);
 const id = x => x;
 const project = map => x => map[`${x}`];
 const print = s => console.log(s);
 
 const splitWith = func => x => [x, func(x)]
 const equal = (a, b) => (a === b);
-const every = func => list => list.reduce((a, b) => a && func(b), true);
 const asOutcome = project({
     true: 'wins',
     false: 'loses',
