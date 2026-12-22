@@ -7,8 +7,6 @@ const input = require('fs')
     .split('\n')
     .filter(s => s !== '');
 
-const drop = count => list => list.slice(count);
-const tail = drop(1);
 const asInt = s => parseInt(s);
 const gte = n => x => x >= n;
 const asYesNo = bool => bool ? 'YES' : 'NO';
