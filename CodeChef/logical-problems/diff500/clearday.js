@@ -12,7 +12,6 @@ const parse = func => line => line.split(' ').map(func);
 const parseAsInts = parse(asInt);
 const add = (a, b) => a + b;
 const sum = list => list.reduce(add, 0);
-const abs = n => Math.abs(n);
 const print = s => console.log(s);
 
 const removeFrom = n => x => n - x;
